@@ -1,0 +1,260 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Setup backend dependencies",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"pip",
+				"install",
+				"-r",
+				"backend/requirements.txt"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Seed database",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"seed.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Seed SafePay database",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"backend/seed.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Train fraud model",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"ml/train_model.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run fraud tests",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"import sys,pytest; sys.path.insert(0,'backend'); sys.exit(pytest.main(['backend/tests/test_fraud.py','-q']))"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run fraud scenario tests",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"pytest",
+				"backend/tests/test_fraud.py",
+				"-q"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run fraud scenario tests again",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"pytest",
+				"backend/tests/test_fraud.py",
+				"-q"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify fraud scenario tests",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"pytest",
+				"backend/tests/test_fraud.py",
+				"-q"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Install frontend dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Install and build frontend",
+			"type": "shell",
+			"command": "cd",
+			"args": [
+				"frontend",
+				";",
+				"npm",
+				"install",
+				";",
+				"npm",
+				"run",
+				"build"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Build frontend",
+			"type": "shell",
+			"command": "cd",
+			"args": [
+				"frontend",
+				";",
+				"npm",
+				"run",
+				"build"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Start SafePay backend",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"uvicorn",
+				"app.main:app",
+				"--app-dir",
+				"backend",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"8000"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Install email validator",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"pip",
+				"install",
+				"email-validator"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Start SafePay API",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"uvicorn",
+				"app.main:app",
+				"--app-dir",
+				"backend",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"8000"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Smoke test API login",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-s",
+				"-X",
+				"POST",
+				"http://127.0.0.1:8000/api/auth/login",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"{\"email\":\"admin@safepay.com\",\"password\":\"Admin@123\"}"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify API login",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-c",
+				"import httpx; r=httpx.post('http://127.0.0.1:8000/api/auth/login',json={'email':'admin@safepay.com','password':'Admin@123'}); print(r.status_code, r.text)"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Start SafePay frontend",
+			"type": "shell",
+			"command": "cd",
+			"args": [
+				"frontend",
+				";",
+				"npm",
+				"run",
+				"dev",
+				"--",
+				"--host",
+				"127.0.0.1"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Build React frontend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build React frontend from frontend directory",
+			"type": "shell",
+			"command": "Set-Location 'C:\\PSETeam4\\frontend'; npm run build",
+			"args": [],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Verify fraud block tests",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"pytest",
+				"backend/tests/test_fraud.py",
+				"-q"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Build SafePay frontend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"frontend",
+				"run",
+				"build"
+			],
+			"isBackground": false
+		}
+	]
+}

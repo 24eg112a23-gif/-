@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/safepay.db:/app/safepay.db
+      - ./ml:/app/ml
+    environment:
+      - JWT_SECRET=change-this-in-production
+      - DATABASE_URL=sqlite:///./safepay.db
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
